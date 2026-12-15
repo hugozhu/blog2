@@ -316,4 +316,4 @@ AI 并不会自动让一个产品团队变得优秀。
 
 而是能够持续发现用户价值、快速兑现用户价值，并不断获得用户认可和商业回报的产品。
 
-至于这套价值验证 Loop 的工程体系怎么建——两大范式与飞轮——我在续篇 [Agent 产品价值验证 Loop 的两大范式](https://hugozhu.site/post/2026/463-agent-value-loop-two-paradigms/) 里展开。
+至于这套价值验证 Loop 怎么建、什么任务值得做成 Agent、模型演进的机会怎么抓——我在续篇 [Agent 产品价值验证 Loop：从 AI Coding 到 AI Native Product Development](https://hugozhu.site/post/2026/463-agent-value-loop-two-paradigms/) 里展开。

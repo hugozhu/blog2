@@ -340,3 +340,16 @@ _后续使用本 skill 后，请在此文件顶部追加变更记录。_
 - litterbox 连续 500（累计第四次）→ 本地展示 banner 为默认动作，不死重试
 
 **评分：** hook 5 / insight 5 / framework 5 / technical 5 = 20 → publish 档
+
+## 2026-12-15 — #463 续篇扩充（用户长反馈 → 第三个核心观点，Mode D 增量整合）
+
+**强模式：**
+- 用户反馈是观点升级而非措辞微调：「任务经济学（C_agent ≤ 1/3 × C_human）+ 双速创新（Capability Commercialization / Capability Foresight）」从补充意见升为核心章节，全文由七节重排为八节；原「飞轮」独立节降级为 §4 的 ### 小节，给新核心章节让位
+- 新章节找旧文锚点接地：1/3 门槛接 #393（两份成本单 = C_agent 与 C_human 对比的前置论证），「不要卖模型能力，要卖任务结果」接 #296（模型商品化）——新观点挂进语料库既有认知网络，同时完成自我去重
+- 数字门槛的认知诚实标注：显式写「1/3 是经验门槛，不是物理定律」+ 四个留余量方向，避免伪精确；「便宜 10% vs 1/3」用对比讲清门槛的商业含义
+- 同文两组「二」的命名消歧：开发侧保留「两大范式」，创新侧用「两种机制 + Track A/B」，避免范式一词过载
+
+**环境教训：**
+- 当天已发布文章的修订保守处理：title/slug/头图/#459 互链全部不动（不破坏 URL 和已分享链接）；用户大纲里的新标题《Agent 产品价值验证 Loop：从 AI Coding 到 AI Native Product Development》与现有 title+subtitle 渲染结果基本等价，是否改 title 留用户拍板
+
+**评分：** hook 5 / insight 5 / framework 5 / technical 4 = 19 → publish 档（technical 沿用原 ValidationTask 代码，无新增实现）
