@@ -308,6 +308,7 @@ _后续使用本 skill 后，请在此文件顶部追加变更记录。_
 
 **评分：** hook 5 / insight 4 / framework 5 / technical 4 = 18 → publish 档
 
+<<<<<<< Updated upstream
 ## 2026-12-12 — #461 Orca bots/automations 机制拆解（hybrid，机制说明书型）
 
 **强模式：**
@@ -353,3 +354,10 @@ _后续使用本 skill 后，请在此文件顶部追加变更记录。_
 - 当天已发布文章的修订保守处理：title/slug/头图/#459 互链全部不动（不破坏 URL 和已分享链接）；用户大纲里的新标题《Agent 产品价值验证 Loop：从 AI Coding 到 AI Native Product Development》与现有 title+subtitle 渲染结果基本等价，是否改 title 留用户拍板
 
 **评分：** hook 5 / insight 5 / framework 5 / technical 4 = 19 → publish 档（technical 沿用原 ValidationTask 代码，无新增实现）
+
+## 2026-12-15 博客 #464 微信小钉 Orca Bot 实操
+- 本机博客仓库以 ~/Projects/hugozhu/blog2 为准；Orca workspace 的 blog2 副本（/Users/hugozhu/orca/workspaces/blog2/blog2）已废弃并移除，以后不要再往那边写
+- 实操型 hybrid：用「四道闸门」（触发/感知/动作/记忆）串真实案例，代码/脚本/prompt 引用全部来自 dev4-macmini 上的真实配置与日志
+- 数据必须标明口径：24h 指标含 cache read，注明「含 input/output/reasoning/cache read」和成本边界
+- 已发生的坑才写「事故」，未确认发生过的只说「风险」；避免编造「第一版失败」叙事
+- 评分：hook 5 / insight 5 / framework 5 / technical 5 = 20 → publish 档
