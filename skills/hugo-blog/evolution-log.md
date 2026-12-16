@@ -388,3 +388,23 @@ _后续使用本 skill 后，请在此文件顶部追加变更记录。_
 
 **标题决策：** 博客 title 用用户原稿「Agent 产品的价值验证：从写代码，到经营任务」；另按后台流量规律（朋友圈 40%，T1 100+ 阅读标题均指向普遍痛点/身份焦虑）给出 3 个公众号推送备选，首推「代码快了十倍，产品为什么还是按周迭代」——博客标题与公众号标题分开是 Mode W 明确规则
 
+
+## 2026-12-16 — #465 AI 如何帮我修好家里网络（人机协作排障复盘，Mode A）
+
+**强模式：**
+- **把排障对话变成叙事主线**：从「帮我查 ClickHouse 有哪些表」这个无关起点切入，按「提问 → AI 查证据 → 发现慢 → 分层验证 → 改配置 → 回归测速 → 写 README 并脱敏」的真实对话顺序展开，所有数字（313ms、2ms 握手、56ms 直连、TLS 0.13s、20s 超时）都来自本次会话实测
+- **可复用框架「AI 排障闭环：问、查、证、固化」**：每格都写清「我负责 / AI 负责 / 本次例子」，把「AI 怎么协作」从抽象夸赞变成可复制的分工表
+- **核心主张可被反驳**：AI 的价值不是「记住 Clash 规则」，而是把分散在 ClickHouse/Docker/Tailscale/路由器的证据串成可证伪的链路；并用「第一次改完规则测速没变 → 继续确认源 IP 和规则命中 → 再改才成功」证明 AI 的回归验证价值
+- **诚实写边界**：AI 没有路由器控制面、改配置和确认源 IP 仍靠人；`netcheck` 残留 320ms 不代表没修好；无认证 SOCKS5 是顺带发现的隐患；公开文档必须脱敏公网 IP
+
+**互链（4 篇，正文语境自然出现）：**
+- #440 AI 路由器（对比：本篇是 AI 操作现有网络基础设施的低配预演）
+- #88 Tailscale Exit Node、#83 DERP relay 节点、#82 macvlan + OpenWrt 组网
+
+**环境教训：**
+- **本地 Gemini 生图入口在 `192.168.1.10:4000`，不是 SKILL.md 里写的 `192.168.1.1:4000`**：读取 `~/.config/opencode/opencode.json` 里 `providers.local.settings.baseURL`（`http://192.168.1.10:4000/v1`，apiKey `sk-1234`），直接 POST `/v1/images/generations`，`model: gemini-3.1-flash-image`，返回 OSS 图片 URL；`tools.generate_image` 的 `model` 只接受注册的 image model，自定义 local provider 不在其中，所以走本地 OpenAI 兼容接口可行
+- **本地 Gemini 返回 2400×1792（4:3），并非 16:9**：需要中心裁剪到 16:9 再缩放；PNG 直接 1376×774 约 1.09MB 超 1MB，循环缩宽 1376→1300 得到 983KB；Go 标准库 `image/png` + `image/jpeg` 足够做裁剪/缩放/缩略图，不依赖 Pillow
+- **litterbox 上传返回 500**，24h 预览链接暂不可用；保留本地 PNG/JPG 路径供确认
+- **README 脱敏**：公网 IP（exit node / DERP server）统一换成 `<EXIT_NODE_PUBLIC_IP>` / `<TOKYO_DERP_IP>` / `<SELF_HOSTED_DERP_IP>` 占位符，私网和 Tailscale CGNAT 地址保留
+
+**评分：** hook 5 / insight 5 / framework 5 / technical 5 = 20 → publish 档（待用户确认后发布）
