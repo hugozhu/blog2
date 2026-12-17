@@ -441,6 +441,7 @@ _后续使用本 skill 后，请在此文件顶部追加变更记录。_
 
 **流程固化：**
 - 线上验证判据**先在本地产物 grep 确认存在**再上线上（#467 曾用了只存在于头图里的字符串，白跑 8 轮轮询）。本次三个判据（哪一层才是组织原则 / 两个五层不是重复 / 脱离立场单独检验）本地 grep=1 后才用
+- **验证脚本的 workflow 等待循环必须把 `pending` 也当作「还在跑」**：只匹配 `in_progress/queued` 会在构建尚未启动（status=pending）时 fall through 直接轮询，8 轮全抓旧内容、误报「修订未生效」。#468 的 §七 删除验证就踩了；修正为 `pending|queued|in_progress` 全匹配后再轮询
 
 **评分：** hook 4 / insight 5 / framework 5 / technical 4 = 18 → publish 档（hook 的冲突是概念性而非事件性，给 4；战略文 technical 上限靠五层职责划分 + 两张 ASCII）
 
