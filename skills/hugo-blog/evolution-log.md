@@ -467,3 +467,22 @@ _后续使用本 skill 后，请在此文件顶部追加变更记录。_
 - **README 脱敏**：公网 IP（exit node / DERP server）统一换成 `<EXIT_NODE_PUBLIC_IP>` / `<TOKYO_DERP_IP>` / `<SELF_HOSTED_DERP_IP>` 占位符，私网和 Tailscale CGNAT 地址保留
 
 **评分：** hook 5 / insight 5 / framework 5 / technical 5 = 20 → publish 档（待用户确认后发布）
+
+
+## 2026-12-21 — #471 我用 Orca 自动化审批（真实审批工作流实操，Mode A）
+
+**强模式：**
+- **用同一条主线走完全文**：一粟转发 → 只读核对（READ）→ 主管一句话确认 → 执行（APPROVED），再对照审批分派器的规则自动批；开头用真实早晨场景（开会收到卡片、回「同意」、38 分钟后完成）抓住人
+- **可复用框架「审批三档授权」**：档一规则内自动批 / 档二两段式人确认 / 档三只报不批，判定标准不是「重不重要」而是「能不能写成不会出错的规则」
+- **两段式做成外部状态机**：只读与执行是两条独立请求（不是 prompt 里的软分支），用 nonce + 单号 + 状态词 + 一句话构成的 `DWH-RESULT` 回执协议保证可对账、可审计
+- **规则文件化**：请假 / changefree 规则放在 memory/*-rules.md，每轮以「以文件为准」先读；处理完邮件标已读作为队列消费语义
+- **真实数据与真实踩坑**：5 张经一粟转来的单（含 2 分钟 / 1 分钟 / 38 分钟的间隔）、请假 4 条 + 0.5 天、changefree 自动同意、119 轮 automation；9 个真实坑（串台 / question↔handoff / 钉钉 OA 看不到请假 / No Data 链接 / Browser not launched / profile 被切 / 余额 0 天先例等）
+
+**互链（4 篇）：** #461 Orca bot 唤醒模型、#468 App→Bot 入口变化、#464 桌面 GUI 闸门对照、#242 SKILL.md 是编译器
+
+**环境教训：**
+- `tools.generate_image` 走 muse-image-2.0 报 Invalid credential；本地 Gemini 入口是 `http://dev2:4000/v1/images/generations`（OpenAI 兼容，`sk-1234`，模型 `gemini-3.1-flash-image`），返回 OSS URL
+- 本地 Gemini 返回 2400×1792（4:3）：直接中心裁剪 16:9 会切掉标题和底部文字；正确做法是**左右补边**（四角取平均底色 #FCF9F4），再缩宽到 1376×773（845KB）<1MB
+- litterbox 本次返回 `Invalid uploader`（图片预览链接不可用），保留本地 PNG / JPG
+
+**评分：** hook 5 / insight 5 / framework 5 / technical 5 = 20 → publish 档（待用户确认后发布）
