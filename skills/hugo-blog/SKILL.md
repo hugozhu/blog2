@@ -650,12 +650,6 @@ Requires `/restart` to reload plugin. **Default**: `gemini-image`.
    ```
    Example: `[![A Good Harness Does Not Care Which Agent Loop Wrote the Code](/img/2026/harness-not-pick-agent-loop-thumb.jpg)](/img/2026/harness-not-pick-agent-loop.png)`
 8. **Verify dimensions** — confirm final image is landscape (width > height, ratio ≈ 1.78) before presenting to user
-9. **Upload thumbnail to litterbox** for 24h shareable preview (user preference — always do this):
-   ```bash
-   curl -F "reqtype=fileupload" -F "time=24h" -F "fileToUpload=@thumb.jpg" \
-     https://litterbox.catbox.moe/resources/internals/api.php
-   ```
- Present returned URL to user immediately.
 
 Note: Pillow may need `pip install Pillow --break-system-packages` on externally-managed Python environments.
 
@@ -717,18 +711,6 @@ For narrative/story illustrations, use a three-zone layout with the same warm co
 
 **CRITICAL: Blog illustrations MUST be landscape 16:9, never square.** Gemini API always returns 2048×2048 regardless of size parameter — always center-crop with Pillow after generating. Verify dimensions before inserting. User has explicitly corrected this multiple times.
 
-## Temporary File Sharing
-
-For any shareable link (not just images):
-
-| Service | Status | Command |
-|---------|--------|---------|
-| **litterbox.catbox.moe** | ✅ Reliable | `curl -F 「reqtype=fileupload」 -F 「time=24h」 -F 「fileToUpload=@FILE」 https://litterbox.catbox.moe/resources/internals/api.php` |
-| transfer.sh | ❌ Often unreachable | `curl --upload-file FILE https://transfer.sh/name.png` |
-| 0x0.st | ❌ Disabled (AI spam) | Was: `curl -F 「file=@FILE」 https://0x0.st` |
-
-Try litterbox first. Links expire in 24h.
-
 ## Sending Images via Messaging
 
 When sending generated images to DingTalk or other platforms:
@@ -751,7 +733,6 @@ Use the `MEDIA:` prefix with the local file path. The platform delivers it as a 
 - **Do not include Chinese text in Wan2.7 prompts** — translate to English first; Gemini handles Chinese natively
 - **Do not write 3+ sentence prompts for Wan2.7** — keep it concise; Gemini handles long narrative prompts fine
 - **Gemini 400 errors are almost always size-related** — verify size is 1280x896 / 1024x1024 / 1024x1536
-- **Always upload PNG to litterbox for preview** — litterbox with 24h expiry, present URL immediately
 - **Never skip illustration generation** — every blog post needs a header illustration
 - **Prefer infographic/comparison style over pure flowchart** — user rejected generic flowchart illustrations for conceptual posts. Use Pattern A (comparison/infographic) for 「A vs B」 or paradigm-shift topics.
 
@@ -1017,7 +998,6 @@ For AI-generated images (Wan2.7, Gemini, etc.), see the **Auto-Illustration** se
 1. **Save original** to `static/img/{YEAR}/{filename}.png` (keep original format)
 2. **Generate JPG thumbnail** at 800px width, quality 85 (see code in Step [4])
 3. **Naming convention**: `{filename}-thumb.jpg` (always JPG)
-4. **Auto-upload thumbnail** to litterbox (24h) for shareable link
 
 ### Markdown Insertion
 

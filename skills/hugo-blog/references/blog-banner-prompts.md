@@ -54,7 +54,3 @@ After generation:
 2. Generate JPG thumbnail (800px, q=85) → `{slug}-thumb.jpg`
 3. Insert as linked thumbnail: `[![Alt text](/img/{YEAR}/{slug}-thumb.jpg)](/img/{YEAR}/{slug}.png)`
 4. Place after opening paragraph(s), before `<!--more-->`
-
-## Litterbox Upload
-
-Upload thumbnail to litter.catbox.moe for shareable preview link (24h expiry). If upload returns 403, skip — the local image will be served by GitHub Pages after deployment.
