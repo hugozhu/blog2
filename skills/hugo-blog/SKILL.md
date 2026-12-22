@@ -369,6 +369,8 @@ tags: ["tag1", "tag2"]
 
 **Note**: `share_img` is MANDATORY — added automatically during AUTO-ILLUSTRATION step (Step [4]). This ensures correct image display when sharing on social media (x.com, Facebook, etc.).
 
+**Do NOT add a `slug:` field to front matter.** The URL slug comes from the filename `{ID}-{slug}.md` (all posts use `/post/{YEAR}/{ID}-{slug}/`). Adding `slug:` makes Hugo drop the `{ID}-` prefix from the URL (e.g. #473 became `/post/2026/skydive-rpa-to-agent-bot/` instead of `/post/2026/473-skydive-rpa-to-agent-bot/`).
+
 ---
 
 ## Structure

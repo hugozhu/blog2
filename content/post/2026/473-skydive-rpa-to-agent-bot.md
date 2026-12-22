@@ -3,7 +3,6 @@ title: "SkyDive 不是 RPA 的升级版：从模拟人的操作，到 Agent 理�
 subtitle: "SkyDive Is Not an RPA Upgrade: From Simulating Actions to Agents Completing Tasks"
 date: 2026-12-22
 share_img: "/img/2026/skydive-rpa-to-agent-bot.png"
-slug: "skydive-rpa-to-agent-bot"
 tags: ["openai-skydive", "computer-use", "rpa", "ai-agent", "agent-bot", "digital-employee"]
 ---
 
