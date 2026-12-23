@@ -486,3 +486,9 @@ _后续使用本 skill 后，请在此文件顶部追加变更记录。_
 - litterbox 本次返回 `Invalid uploader`（图片预览链接不可用），保留本地 PNG / JPG
 
 **评分：** hook 5 / insight 5 / framework 5 / technical 5 = 20 → publish 档（待用户确认后发布）
+
+## 2026-12-23 — issue #3：blog 流水线省 token / 稳定性优化
+
+- `skills/hugo-blog/SKILL.md` 从 41,077 字符 / 1,068 行瘦身到 ~21.5KB / 610 行：Provider 细节、模式（Mode A/W/B/C/D/E）、案例、图片细节、坑清单下沉到 `references/image-generation.md`、`references/modes.md`、`references/case-study-patterns.md`、`references/pitfalls.md`；新增 `Token Discipline`；Publisher 更新为 dev4 路径 + `gh` HTTPS 回退 + EdgeOne/GitHub Pages 双 workflow + 404 重试；配图规则改为 4:3 → 左右补边 16:9（不中心裁剪）。
+- 新增脚本：`scripts/check-blog-draft.py`（postflight 校验）、`scripts/check-blog-spec.py`（旧文引用/链接预检）、`scripts/process-cover.py`（补边 + <1MB PNG + 800px 缩略图）。
+- `blog-write-dispatch` skill 重写为脚本化（preflight/model-config/postflight）、模型配置不再手工编辑 `opencode.json`、同一 worker 复用、站点发布后自动续 wx post、最终回执 ≤150 字 + 机器字段。
